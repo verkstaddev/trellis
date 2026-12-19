@@ -1,0 +1,23 @@
+# Build output
+/trellis
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+
+# Local data
+.trellis/
+*.db
+*.db-wal
+*.db-shm
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Demo capture scratch
+/docs/demo-frames/
+/docs/_build/

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Trellis status</title>
+<style>
+  :root { --bg:#f6f7f4; --card:#fff; --ink:#1c2420; --muted:#5d6b63; --line:#dde3dd; --accent:#2f7a52; --accent-soft:#e5f1e9; --warn:#9a5b13; --code:#eef1ec; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111512; --card:#181d19; --ink:#e6ece7; --muted:#9aa8a0; --line:#2a322c; --accent:#7cc79a; --accent-soft:#1c2b22; --warn:#e0a85c; --code:#202720; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:14px 16px; border-bottom:1px solid var(--line); background:var(--card); position:sticky; top:0; z-index:2; }
+  header h1 { font-size:18px; margin:0; letter-spacing:.2px; }
+  header .meta { color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+  header .spacer { flex:1; }
+  main { max-width:1040px; margin:0 auto; padding:14px 14px 48px; display:grid; gap:14px; }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); }
+  .cols { display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); align-items:start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; min-width:0; }
+  .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; }
+  .stat .num { font-size:24px; font-weight:650; font-variant-numeric:tabular-nums; }
+  .stat .label { color:var(--muted); font-size:12.5px; }
+  .row { display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .row .k { color:var(--muted); overflow-wrap:anywhere; }
+  .row .v { text-align:right; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .chip { display:inline-block; background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:1px 8px; font-size:12px; font-weight:600; margin-left:6px; }
+  .item { padding:10px 0; border-bottom:1px solid var(--line); }
+  .item:last-child { border-bottom:0; }
+  .item .title { font-weight:600; overflow-wrap:anywhere; }
+  .item .sub { color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+  .bar { height:8px; background:var(--accent-soft); border-radius:4px; overflow:hidden; margin-top:4px; }
+  .bar > span { display:block; height:100%; background:var(--accent); border-radius:4px; }
+  button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:7px 12px; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  input { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:8px 10px; width:100%; }
+  .login { max-width:420px; margin:48px auto; display:grid; gap:10px; }
+  .error { color:var(--warn); font-size:13px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .session { cursor:pointer; }
+  .session:hover .title { text-decoration:underline; }
+  .sess-body { margin-top:8px; display:none; }
+  .sess-body.open { display:block; }
+  .msg { padding:8px 10px; border-radius:8px; background:var(--code); margin:6px 0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; }
+  .msg b { display:block; font-size:11px; text-transform:uppercase; color:var(--muted); margin-bottom:2px; letter-spacing:.05em; }
+  code { background:var(--code); padding:1px 5px; border-radius:4px; font-size:13px; }
+  @media (max-width: 520px) { header { padding:12px; } main { padding:10px; } .card { padding:12px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trellis</h1>
+  <span class="meta" id="meta">status page</span>
+  <span class="spacer"></span>
+  <button id="refresh" hidden>Refresh</button>
+</header>
+<main id="app"></main>
+<script>
+(function () {
+  "use strict";
+  var token = "";
+  var state = null;
+  var sessionCache = {};
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function num(n) { return Number(n || 0).toLocaleString(); }
+  function when(iso) {
+    if (!iso || String(iso).indexOf("0001-") === 0) return "-";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return esc(iso);
+    return d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+  function api(path) {
+    return fetch(path, { headers: { "Authorization": "Bearer " + token } }).then(function (r) {
+      if (r.status === 401) throw new Error("unauthorized");
+      if (!r.ok) return r.json().then(function (j) { throw new Error(j.error || ("HTTP " + r.status)); });
+      return r.json();
+    });
+  }
+  function card(title, body) {
+    return '<section class="card"><h2>' + esc(title) + "</h2>" + body + "</section>";
+  }
+  function row(k, v) { return '<div class="row"><span class="k">' + k + '</span><span class="v">' + v + "</span></div>"; }
+  function stat(n, label) {
+    return '<div class="card stat"><div class="num">' + num(n) + '</div><div class="label">' + esc(label) + "</div></div>";
+  }
+
+  function renderLogin(err) {
+    document.body.innerHTML = '<header><h1>Trellis</h1><span class="meta">status page</span></header>' +
+      '<main><div class="card login"><h2>Status page token</h2>' +
+      '<p class="muted">Paste the token printed when <code>trellis serve</code> started. It stays in this tab only.</p>' +
+      '<input id="tokenInput" type="password" autocomplete="off" placeholder="token">' +
+      '<button class="primary" id="tokenGo">Open status</button>' +
+      '<div class="error" id="loginErr">' + esc(err || "") + "</div></div></main>";
+    $("tokenGo").onclick = function () {
+      var t = $("tokenInput").value.trim();
+      if (!t) return;
+      token = t;
+      try { sessionStorage.setItem("trellis_token", t); } catch (e) {}
+      load();
+    };
+    $("tokenInput").onkeydown = function (e) { if (e.key === "Enter") $("tokenGo").click(); };
+  }
+
+  function skillsHTML(ins) {
+    var out = "";
+    (ins.skills || []).forEach(function (x) {
+      out += '<div class="item"><div class="title">' + esc(x.name) + '<span class="chip">v' + esc(x.version) + "</span></div>" +
+        '<div class="sub">' + esc(x.description) + "</div>" +
+        ((x.keywords && x.keywords.length) ? '<div class="sub">keywords: ' + esc(x.keywords.join(", ")) + "</div>" : "") + "</div>";
+    });
+    (ins.drafts || []).forEach(function (x) {
+      out += '<div class="item"><div class="title">' + esc(x.name) + '<span class="chip">draft</span></div>' +
+        '<div class="sub">' + esc(x.reason || x.description) + "</div></div>";
+    });
+    return out || '<p class="muted">No skills yet. Finish a complex task and accept the draft.</p>';
+  }
+
+  function memoryHTML(ins) {
+    var mem = "";
+    (ins.memories || []).filter(function (m) { return m.kind === "user"; }).forEach(function (m) {
+      mem += '<div class="row"><span class="k"><b>' + esc(m.key) + '</b></span><span class="v">' + esc(m.content) + "</span></div>";
+    });
+    var work = (ins.memories || []).filter(function (m) { return m.kind !== "user"; });
+    if (work.length) {
+      mem += '<div class="muted" style="margin:10px 0 4px">Work notes</div>';
+      work.forEach(function (m) {
+        mem += '<div class="row"><span class="k"><b>' + esc(m.key) + '</b></span><span class="v">' + esc(m.content) + "</span></div>";
+      });
+    }
+    return mem || '<p class="muted">Nothing saved yet.</p>';
+  }
+
+  function toolsHTML(ins) {
+    var usage = ins.tool_usage || [], maxTool = 1, out = "";
+    usage.forEach(function (x) { if (x.count > maxTool) maxTool = x.count; });
+    usage.forEach(function (x) {
+      out += '<div style="padding:5px 0"><div class="row" style="border:0;padding:0"><span class="k">' + esc(x.name) +
+        '</span><span class="v">' + num(x.count) + "</span></div>" +
+        '<div class="bar"><span style="width:' + Math.round(100 * x.count / maxTool) + '%"></span></div></div>';
+    });
+    return out || '<p class="muted">No tool calls yet.</p>';
+  }
+
+  function outcomesHTML(ins) {
+    var out = "";
+    Object.keys(ins.skill_outcomes || {}).sort().forEach(function (name) {
+      var o = ins.skill_outcomes[name];
+      var parts = Object.keys(o).sort().map(function (k) { return esc(k) + ": " + num(o[k]); }).join(" · ");
+      out += row(esc(name), parts);
+    });
+    return out || '<p class="muted">No skill runs yet.</p>';
+  }
+
+  function cronHTML(jobs) {
+    var out = "";
+    (jobs || []).forEach(function (j) {
+      out += '<div class="item"><div class="title"><code>' + esc(j.schedule) + "</code> " + esc(j.prompt || j.skill) + "</div>" +
+        '<div class="sub">id ' + esc(j.id) + " · deliver " + esc(j.deliver) + (j.enabled ? "" : " · disabled") +
+        " · next " + when(j.next_run) + " · last " + when(j.last_run) + "</div></div>";
+    });
+    return out || '<p class="muted">No cron jobs.</p>';
+  }
+
+  function sessionsHTML(list) {
+    var out = "";
+    (list || []).forEach(function (x) {
+      out += '<div class="item session" data-id="' + esc(x.id) + '"><div class="title">' + esc(x.title || "(untitled)") + "</div>" +
+        '<div class="sub">' + esc(x.platform) + " · " + num(x.turns) + " turns · " + num(x.message_count) + " messages · " + when(x.updated_at) +
+        (x.summary ? " · " + esc(x.summary.slice(0, 140)) : "") + "</div>" +
+        '<div class="sess-body"></div></div>';
+    });
+    return out || '<p class="muted">No sessions yet.</p>';
+  }
+
+  function runsHTML(runs) {
+    var out = "";
+    (runs || []).forEach(function (r) {
+      out += '<div class="item"><div class="title">' + esc(r.job_id) +
+        (r.ok ? '<span class="chip">ok</span>' : '<span class="chip">failed</span>') + "</div>" +
+        '<div class="sub">' + when(r.started_at) + " · " + esc((r.output || "").slice(0, 200)) + "</div></div>";
+    });
+    return out || '<p class="muted">No cron runs.</p>';
+  }
+
+  function render() {
+    var s = state, ins = s.insights, t = ins.totals, c = ins.counts;
+    $("meta").textContent = s.provider + " / " + s.model + " · v" + s.version;
+    $("refresh").hidden = false;
+    var stats = '<div class="grid">' +
+      stat(c.sessions, "sessions") + stat(c.messages, "messages") + stat(c.tool_calls, "tool calls") +
+      stat(t.total_tokens, "tokens") + stat(c.memories, "memory facts") + stat((ins.skills || []).length, "skills") +
+      "</div>";
+    var blocks = [
+      card("Usage", row("API calls", num(t.calls)) + row("Prompt tokens", num(t.prompt_tokens)) +
+        row("Completion tokens", num(t.completion_tokens)) + row("Total tokens", num(t.total_tokens)) +
+        '<div class="muted" style="margin-top:8px;overflow-wrap:anywhere">Workspace: ' + esc(s.workspace) + "</div>"),
+      card("Tool calls", toolsHTML(ins)),
+      card("Skill outcomes", outcomesHTML(ins)),
+      card("Skills", skillsHTML(ins)),
+      card("Memory", memoryHTML(ins)),
+      card("Cron jobs", cronHTML(s.cron_jobs)),
+      card("Cron runs", runsHTML(s.cron_runs)),
+      card("Recent sessions", sessionsHTML(ins.recent_sessions))
+    ];
+    $("app").innerHTML = stats + '<div class="cols">' + blocks.join("") + "</div>";
+    Array.prototype.forEach.call(document.querySelectorAll(".session"), function (el) {
+      el.onclick = function () {
+        var id = el.getAttribute("data-id");
+        var body = el.querySelector(".sess-body");
+        if (body.classList.contains("open")) { body.classList.remove("open"); return; }
+        body.classList.add("open");
+        if (sessionCache[id]) { body.innerHTML = sessionHTML(sessionCache[id]); return; }
+        body.innerHTML = '<p class="muted">Loading...</p>';
+        api("/api/sessions/" + encodeURIComponent(id)).then(function (data) {
+          sessionCache[id] = data;
+          body.innerHTML = sessionHTML(data);
+        }).catch(function (e) { body.innerHTML = '<p class="error">' + esc(e.message) + "</p>"; });
+      };
+    });
+  }
+
+  function sessionHTML(data) {
+    var out = "";
+    (data.messages || []).forEach(function (m) {
+      if (m.role === "tool" && !m.content) return;
+      out += '<div class="msg"><b>' + esc(m.role + (m.name ? " · " + m.name : "")) + "</b>" + esc(m.content) + "</div>";
+    });
+    return out || '<p class="muted">No messages.</p>';
+  }
+
+  function load() {
+    api("/api/state").then(function (data) {
+      state = data;
+      render();
+    }).catch(function (e) {
+      if (e.message === "unauthorized") renderLogin("That token was not accepted.");
+      else $("meta").textContent = "error: " + e.message;
+    });
+  }
+
+  try {
+    var qs = new URLSearchParams(location.search);
+    var qt = qs.get("token") || "";
+    if (qt) {
+      token = qt;
+      try { sessionStorage.setItem("trellis_token", qt); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    } else {
+      token = sessionStorage.getItem("trellis_token") || "";
+    }
+  } catch (e) {}
+  if (!token) renderLogin("");
+  else load();
+  $("refresh").onclick = load;
+})();
+</script>
+</body>
+</html>

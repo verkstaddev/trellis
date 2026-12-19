@@ -1,0 +1,47 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. Please do not paste API keys, bot tokens or private data.
+        For security problems, use the private report link in SECURITY.md instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you run, and what did you see?
+      placeholder: |
+        Command: trellis ...
+        Expected: ...
+        Actual: ...
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps. A mock-provider script or config snippet is ideal.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Trellis version
+      description: Output of `trellis version`
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and Go version
+      placeholder: e.g. macOS 15, go1.22.10
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or output
+      description: Remove secrets first.
+      render: text
