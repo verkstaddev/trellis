@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vet:
+    name: go vet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22.x'
+          cache: true
+      - run: go vet ./...
+
+  test:
+    name: tests (-race)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22.x'
+          cache: true
+      - run: go test -race -count=1 ./...
+
+  build:
+    name: build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          # The build job uses Go 1.24+ because macOS 26 (the macos-latest
+          # runner image) aborts binaries built by the Go 1.22 internal linker
+          # with "missing LC_UUID load command". Go 1.22 compatibility is still
+          # checked by the vet, test and static jobs on ubuntu-latest.
+          go-version: '1.24.x'
+          cache: true
+      - name: Build (unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          mkdir -p dist
+          go build -o dist/trellis ./cmd/trellis
+          go build -o dist/mock-mcp ./cmd/mock-mcp
+      - name: Build (windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir -p dist
+          go build -o dist/trellis.exe ./cmd/trellis
+          go build -o dist/mock-mcp.exe ./cmd/mock-mcp
+      - name: Smoke test the binary (unix)
+        if: runner.os != 'Windows'
+        run: |
+          ./dist/trellis version
+          ./dist/trellis eval --json > /dev/null
+      - name: Smoke test the binary (windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          ./dist/trellis.exe version
+          ./dist/trellis.exe eval --json > /dev/null
+
+  static:
+    name: static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22.x'
+          cache: true
+      - name: gofmt
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "These files need gofmt:"
+            echo "$unformatted"
+            exit 1
+          fi
+      - name: go mod tidy is clean
+        run: |
+          go mod tidy
+          git diff --exit-code -- go.mod go.sum
+      - name: staticcheck
+        run: |
+          go install honnef.co/go/tools/cmd/staticcheck@2025.1.1
+          "$(go env GOPATH)/bin/staticcheck" ./...
