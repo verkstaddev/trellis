@@ -17,7 +17,7 @@ You need Go 1.22 or newer. CGO is not needed: SQLite is pure Go. On macOS 26
 rejected there with `missing LC_UUID load command`.
 
 ```sh
-git clone https://github.com/auzzybuilds/trellis.git
+git clone https://github.com/verkstaddev/trellis.git
 cd trellis
 go build ./...
 go test -race ./...

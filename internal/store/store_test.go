@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/llm"
 )
 
 func openTest(t *testing.T) *Store {

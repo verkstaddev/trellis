@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/auzzybuilds/trellis/internal/mcp/mockserver"
+	"github.com/verkstaddev/trellis/internal/mcp/mockserver"
 )
 
 func main() {

@@ -50,7 +50,7 @@ officially representing the project in public spaces.
 
 For code of conduct problems, open a report through the repository's private
 security advisory link at
-https://github.com/auzzybuilds/trellis/security/advisories/new and mark it
+https://github.com/verkstaddev/trellis/security/advisories/new and mark it
 "conduct report" in the title. Reports are read only by the maintainer and are
 handled confidentially. Do not open a public issue.
 

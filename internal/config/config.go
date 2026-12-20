@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/auzzybuilds/trellis/internal/security"
+	"github.com/verkstaddev/trellis/internal/security"
 )
 
 // ApprovalConfig re-exports the security policy shape for JSON config.

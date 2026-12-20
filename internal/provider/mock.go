@@ -9,7 +9,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/auzzybuilds/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/llm"
 )
 
 // Prompt markers used by agent prompts so a mock provider can tell skill

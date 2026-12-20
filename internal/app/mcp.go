@@ -8,9 +8,9 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/auzzybuilds/trellis/internal/llm"
-	"github.com/auzzybuilds/trellis/internal/mcp"
-	"github.com/auzzybuilds/trellis/internal/tools"
+	"github.com/verkstaddev/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/mcp"
+	"github.com/verkstaddev/trellis/internal/tools"
 )
 
 // ToolPrefix is the prefix for tools discovered from MCP servers.

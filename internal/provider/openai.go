@@ -13,7 +13,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/auzzybuilds/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/llm"
 )
 
 // OpenAI talks to any OpenAI-compatible /chat/completions endpoint.

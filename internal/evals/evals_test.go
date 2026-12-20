@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/auzzybuilds/trellis/internal/provider"
+	"github.com/verkstaddev/trellis/internal/provider"
 )
 
 func TestBuiltinScenariosAreWellFormed(t *testing.T) {

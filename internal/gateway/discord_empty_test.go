@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/config"
+	"github.com/verkstaddev/trellis/internal/config"
 )
 
 // TestDiscordEmptyChannelBaseline checks that the first message posted into a

@@ -16,9 +16,9 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/auzzybuilds/trellis/internal/llm"
-	"github.com/auzzybuilds/trellis/internal/security"
-	"github.com/auzzybuilds/trellis/internal/store"
+	"github.com/verkstaddev/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/security"
+	"github.com/verkstaddev/trellis/internal/store"
 )
 
 // Kinds of facts.

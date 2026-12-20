@@ -8,7 +8,7 @@ Only the latest release on `main` gets security fixes. The project is at 1.x.
 
 Please do not open a public issue. Use GitHub's private vulnerability reporting:
 
-https://github.com/auzzybuilds/trellis/security/advisories/new
+https://github.com/verkstaddev/trellis/security/advisories/new
 
 Include what you ran, what happened, and why it matters. You can expect an
 initial reply within a week. If a fix is needed, a patched release is cut and

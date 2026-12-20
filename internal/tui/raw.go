@@ -11,9 +11,9 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/auzzybuilds/trellis/internal/agent"
-	"github.com/auzzybuilds/trellis/internal/app"
-	"github.com/auzzybuilds/trellis/internal/security"
+	"github.com/verkstaddev/trellis/internal/agent"
+	"github.com/verkstaddev/trellis/internal/app"
+	"github.com/verkstaddev/trellis/internal/security"
 )
 
 type entryKind int

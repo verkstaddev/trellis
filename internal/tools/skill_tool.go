@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/auzzybuilds/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/llm"
 )
 
 type skillTool struct{ rt *Runtime }

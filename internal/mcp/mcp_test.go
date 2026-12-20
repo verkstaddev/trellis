@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/mcp/mockserver"
+	"github.com/verkstaddev/trellis/internal/mcp/mockserver"
 )
 
 // TestHelperProcess runs the mock MCP server when re-executed by the client

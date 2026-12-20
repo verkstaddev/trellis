@@ -1,4 +1,4 @@
-module github.com/auzzybuilds/trellis
+module github.com/verkstaddev/trellis
 
 go 1.22
 

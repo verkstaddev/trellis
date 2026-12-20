@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/config"
+	"github.com/verkstaddev/trellis/internal/config"
 )
 
 // fakeTelegram is a minimal Telegram Bot API stand-in.

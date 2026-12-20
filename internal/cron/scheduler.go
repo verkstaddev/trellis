@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/store"
+	"github.com/verkstaddev/trellis/internal/store"
 )
 
 // Executor runs one job and returns its output text. Delivery is the

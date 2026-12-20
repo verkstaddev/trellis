@@ -9,12 +9,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/agent"
-	"github.com/auzzybuilds/trellis/internal/app"
-	"github.com/auzzybuilds/trellis/internal/llm"
-	"github.com/auzzybuilds/trellis/internal/security"
-	"github.com/auzzybuilds/trellis/internal/store"
-	"github.com/auzzybuilds/trellis/internal/tools"
+	"github.com/verkstaddev/trellis/internal/agent"
+	"github.com/verkstaddev/trellis/internal/app"
+	"github.com/verkstaddev/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/security"
+	"github.com/verkstaddev/trellis/internal/store"
+	"github.com/verkstaddev/trellis/internal/tools"
 )
 
 // Chat holds the terminal chat state shared by the raw TUI and line mode:

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/auzzybuilds/trellis/internal/llm"
-	"github.com/auzzybuilds/trellis/internal/provider"
+	"github.com/verkstaddev/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/provider"
 )
 
 // DefaultSystemPrompt is the base instruction for the agent.

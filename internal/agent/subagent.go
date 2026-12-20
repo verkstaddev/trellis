@@ -7,8 +7,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/auzzybuilds/trellis/internal/config"
-	"github.com/auzzybuilds/trellis/internal/tools"
+	"github.com/verkstaddev/trellis/internal/config"
+	"github.com/verkstaddev/trellis/internal/tools"
 )
 
 // depthKey carries the current agent depth in a tool context.

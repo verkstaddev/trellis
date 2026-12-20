@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/agent"
-	"github.com/auzzybuilds/trellis/internal/store"
+	"github.com/verkstaddev/trellis/internal/agent"
+	"github.com/verkstaddev/trellis/internal/store"
 )
 
 // CronExecutor runs a cron job's prompt or skill through the agent in a

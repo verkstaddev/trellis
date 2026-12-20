@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/config"
+	"github.com/verkstaddev/trellis/internal/config"
 )
 
 // MaxOutput is the most output a backend keeps for one stream.

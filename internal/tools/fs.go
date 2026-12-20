@@ -11,7 +11,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/auzzybuilds/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/llm"
 )
 
 const (

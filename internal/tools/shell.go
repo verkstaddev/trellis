@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/backend"
-	"github.com/auzzybuilds/trellis/internal/llm"
-	"github.com/auzzybuilds/trellis/internal/security"
+	"github.com/verkstaddev/trellis/internal/backend"
+	"github.com/verkstaddev/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/security"
 )
 
 type shellTool struct{ rt *Runtime }

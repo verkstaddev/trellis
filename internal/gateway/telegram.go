@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/config"
-	"github.com/auzzybuilds/trellis/internal/store"
+	"github.com/verkstaddev/trellis/internal/config"
+	"github.com/verkstaddev/trellis/internal/store"
 )
 
 const telegramMaxMessage = 4000

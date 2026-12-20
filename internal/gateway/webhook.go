@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/auzzybuilds/trellis/internal/config"
+	"github.com/verkstaddev/trellis/internal/config"
 )
 
 const maxWebhookBody = 1 << 20

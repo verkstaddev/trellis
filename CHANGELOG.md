@@ -99,4 +99,4 @@ See the Limitations section of the README. In short: the learning loop depends
 on the model, no Discord gateway WebSocket, MCP tools only over stdio, raw TUI
 is hand-tested, single-user single-process, plain HTTP status page on loopback.
 
-[1.0.0]: https://github.com/auzzybuilds/trellis/releases/tag/v1.0.0
+[1.0.0]: https://github.com/verkstaddev/trellis/releases/tag/v1.0.0

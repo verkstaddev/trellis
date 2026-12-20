@@ -1,6 +1,6 @@
 # Trellis
 
-[![CI](https://github.com/auzzybuilds/trellis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/auzzybuilds/trellis/actions/workflows/ci.yml)
+[![CI](https://github.com/verkstaddev/trellis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/verkstaddev/trellis/actions/workflows/ci.yml)
 [![Go](https://img.shields.io/badge/go-1.22%2B-00ADD8?logo=go&logoColor=white)](go.mod)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Dependencies](https://img.shields.io/badge/dependencies-2%20direct-brightgreen)](go.mod)
@@ -42,7 +42,7 @@ use Go 1.24 or newer: Go 1.22 binaries lack an `LC_UUID` load command there and
 macOS refuses to start them. `go.mod` stays at Go 1.22, and CI checks Go 1.22.
 
 ```sh
-git clone https://github.com/auzzybuilds/trellis.git
+git clone https://github.com/verkstaddev/trellis.git
 cd trellis
 go build -o trellis ./cmd/trellis
 

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/config"
+	"github.com/verkstaddev/trellis/internal/config"
 )
 
 type call struct {

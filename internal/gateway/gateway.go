@@ -26,10 +26,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/agent"
-	"github.com/auzzybuilds/trellis/internal/config"
-	"github.com/auzzybuilds/trellis/internal/memory"
-	"github.com/auzzybuilds/trellis/internal/store"
+	"github.com/verkstaddev/trellis/internal/agent"
+	"github.com/verkstaddev/trellis/internal/config"
+	"github.com/verkstaddev/trellis/internal/memory"
+	"github.com/verkstaddev/trellis/internal/store"
 )
 
 // Inbound is one incoming chat message.

@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/llm"
 )
 
 func TestOpenAIChatRequestShape(t *testing.T) {

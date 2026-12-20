@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/auzzybuilds/trellis/internal/llm"
-	"github.com/auzzybuilds/trellis/internal/provider"
-	"github.com/auzzybuilds/trellis/internal/store"
+	"github.com/verkstaddev/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/provider"
+	"github.com/verkstaddev/trellis/internal/store"
 )
 
 func newTestManager(t *testing.T) (*Manager, *store.Store) {

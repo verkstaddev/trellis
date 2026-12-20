@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/auzzybuilds/trellis/internal/security"
+	"github.com/verkstaddev/trellis/internal/security"
 )
 
 func TestDefault(t *testing.T) {

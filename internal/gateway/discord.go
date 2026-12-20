@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/config"
+	"github.com/verkstaddev/trellis/internal/config"
 )
 
 const discordMaxMessage = 2000

@@ -14,11 +14,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/agent"
-	"github.com/auzzybuilds/trellis/internal/app"
-	"github.com/auzzybuilds/trellis/internal/config"
-	"github.com/auzzybuilds/trellis/internal/provider"
-	"github.com/auzzybuilds/trellis/internal/security"
+	"github.com/verkstaddev/trellis/internal/agent"
+	"github.com/verkstaddev/trellis/internal/app"
+	"github.com/verkstaddev/trellis/internal/config"
+	"github.com/verkstaddev/trellis/internal/provider"
+	"github.com/verkstaddev/trellis/internal/security"
 )
 
 // Check is one pass/fail assertion about a run.

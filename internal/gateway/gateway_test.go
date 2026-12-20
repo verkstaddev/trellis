@@ -10,16 +10,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/agent"
-	"github.com/auzzybuilds/trellis/internal/backend"
-	"github.com/auzzybuilds/trellis/internal/config"
-	"github.com/auzzybuilds/trellis/internal/llm"
-	"github.com/auzzybuilds/trellis/internal/memory"
-	"github.com/auzzybuilds/trellis/internal/provider"
-	"github.com/auzzybuilds/trellis/internal/security"
-	"github.com/auzzybuilds/trellis/internal/skills"
-	"github.com/auzzybuilds/trellis/internal/store"
-	"github.com/auzzybuilds/trellis/internal/tools"
+	"github.com/verkstaddev/trellis/internal/agent"
+	"github.com/verkstaddev/trellis/internal/backend"
+	"github.com/verkstaddev/trellis/internal/config"
+	"github.com/verkstaddev/trellis/internal/llm"
+	"github.com/verkstaddev/trellis/internal/memory"
+	"github.com/verkstaddev/trellis/internal/provider"
+	"github.com/verkstaddev/trellis/internal/security"
+	"github.com/verkstaddev/trellis/internal/skills"
+	"github.com/verkstaddev/trellis/internal/store"
+	"github.com/verkstaddev/trellis/internal/tools"
 )
 
 type procEnv struct {

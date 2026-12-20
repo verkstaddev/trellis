@@ -18,8 +18,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/auzzybuilds/trellis/internal/app"
-	"github.com/auzzybuilds/trellis/internal/store"
+	"github.com/verkstaddev/trellis/internal/app"
+	"github.com/verkstaddev/trellis/internal/store"
 )
 
 //go:embed ui/index.html
